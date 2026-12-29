@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaptered — Your Life, in Pages | Private Diary &amp; Printable PDF Books</title>
+  <meta name="description" content="Chaptered turns your daily photos and thoughts into a private, offline-first diary — ready to export as a printable PDF book or photo album." />
+  <meta name="theme-color" content="#14121b" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Chaptered — Your Life, in Pages" />
+  <meta property="og:description" content="Turn your daily photos and thoughts into a private diary & printable PDF memory book." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #14121b;
+      --bg-elevated: #1b1824;
+      --surface: #1e1b26;
+      --surface-glass: rgba(30, 27, 38, 0.72);
+      --border: rgba(206, 189, 255, 0.14);
+      --border-strong: rgba(206, 189, 255, 0.28);
+      --primary: #7b52e6;
+      --primary-hover: #8f6af0;
+      --lavender: #cebdff;
+      --text: #f3effa;
+      --muted: #b7aec9;
+      --success: #5be0a8;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-glow: 0 24px 80px rgba(123, 82, 230, 0.28);
+      --font-en: 'Sora', system-ui, -apple-system, sans-serif;
+      --font-ar: 'Alexandria', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] {
+      font-family: var(--font-ar);
+    }
+
+    body {
+      background:
+        radial-gradient(900px 540px at 15% -10%, rgba(123, 82, 230, 0.22), transparent 65%),
+        radial-gradient(760px 480px at 88% 12%, rgba(206, 189, 255, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Language visibility */
+    html[lang="en"] [data-lang="ar"] { display: none !important; }
+    html[lang="ar"] [data-lang="en"] { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(20, 18, 27, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: rgba(206, 189, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--lavender);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(206, 189, 255, 0.16);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(123, 82, 230, 0.35);
+    }
+
+    .btn-sm:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 84px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(123, 82, 230, 0.16);
+      border: 1px solid rgba(206, 189, 255, 0.24);
+      color: var(--lavender);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, var(--lavender) 58%, #9b72ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #5f38c9 100%);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 36px rgba(123, 82, 230, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(123, 82, 230, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-play-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      text-align: start;
+    }
+
+    .btn-play-sub {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .btn-play-main {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(206, 189, 255, 0.1);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-item svg {
+      color: var(--lavender);
+      flex-shrink: 0;
+    }
+
+    /* Hero Phone Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 520px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123, 82, 230, 0.42) 0%, rgba(123, 82, 230, 0) 70%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .phone-stack {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 520px;
+      z-index: 1;
+    }
+
+    .phone-mock {
+      position: absolute;
+      width: 248px;
+      border-radius: 34px;
+      padding: 9px;
+      background: linear-gradient(160deg, #2d283b 0%, #191622 100%);
+      border: 1px solid rgba(206, 189, 255, 0.24);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phone-mock img {
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .phone-front {
+      left: 8px;
+      top: 10px;
+      z-index: 2;
+      transform: rotate(-3deg);
+    }
+
+    .phone-back {
+      right: 8px;
+      top: 48px;
+      z-index: 1;
+      width: 226px;
+      transform: rotate(5deg);
+      opacity: 0.94;
+    }
+
+    html[dir="rtl"] .phone-front {
+      left: auto;
+      right: 8px;
+      transform: rotate(3deg);
+    }
+
+    html[dir="rtl"] .phone-back {
+      right: auto;
+      left: 8px;
+      transform: rotate(-5deg);
+    }
+
+    .phone-stack:hover .phone-front {
+      transform: translateY(-6px) rotate(-1.5deg);
+    }
+
+    .phone-stack:hover .phone-back {
+      transform: translateY(-4px) rotate(7deg);
+    }
+
+    html[dir="rtl"] .phone-stack:hover .phone-front {
+      transform: translateY(-6px) rotate(1.5deg);
+    }
+
+    html[dir="rtl"] .phone-stack:hover .phone-back {
+      transform: translateY(-4px) rotate(-7deg);
+    }
+
+    /* Section Header */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      color: var(--lavender);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    html[dir="rtl"] .section-eyebrow {
+      letter-spacing: 0;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 8px;
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--lavender);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, rgba(35, 31, 46, 0.82) 0%, rgba(25, 22, 34, 0.92) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(123, 82, 230, 0.18);
+      border: 1px solid rgba(206, 189, 255, 0.22);
+      color: var(--lavender);
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Screenshots Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 10px 10px 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .shot-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0e0c14;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .shot-frame img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-card:hover .shot-frame img {
+      transform: scale(1.03);
+    }
+
+    .shot-caption {
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .shot-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .shot-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Privacy Card */
+    .privacy-banner {
+      background: linear-gradient(135deg, rgba(123, 82, 230, 0.16) 0%, rgba(30, 27, 38, 0.92) 60%);
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .privacy-banner h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .privacy-banner p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .privacy-points {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .privacy-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(20, 18, 27, 0.55);
+      border: 1px solid var(--border);
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    .privacy-point svg {
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      padding: 64px 28px;
+      border-radius: 30px;
+      background:
+        radial-gradient(600px 260px at 50% 0%, rgba(123, 82, 230, 0.32), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .final-cta-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      margin: 0 auto 20px;
+      box-shadow: 0 12px 30px rgba(123, 82, 230, 0.4);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 44px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--lavender);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 8, 16, 0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      margin: 0 auto 14px;
+    }
+
+    .lightbox-caption {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-row, .trust-row {
+        justify-content: center;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .privacy-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links, .btn-sm {
+        display: none;
+      }
+      .hero {
+        padding: 46px 0 56px;
+      }
+      .hero-visual {
+        min-height: 430px;
+      }
+      .phone-stack {
+        max-width: 340px;
+        height: 430px;
+      }
+      .phone-mock {
+        width: 196px;
+        border-radius: 28px;
+      }
+      .phone-back {
+        width: 180px;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        gap: 14px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shot-card {
+        flex: 0 0 70%;
+        scroll-snap-align: center;
+      }
+      .privacy-banner {
+        padding: 26px 20px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Chaptered Home">
+        <img data-asset="logo" src="./assets/logo.png" alt="Chaptered Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">
+          <span data-lang="en">Features</span>
+          <span data-lang="ar">المميزات</span>
+        </a>
+        <a href="#screenshots">
+          <span data-lang="en">Screenshots</span>
+          <span data-lang="ar">صور التطبيق</span>
+        </a>
+        <a href="#privacy">
+          <span data-lang="en">Privacy</span>
+          <span data-lang="ar">الخصوصية</span>
+        </a>
+        <a href="./privacy-policy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="ar">سياسة الخصوصية</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">العربية</button>
+        <a class="btn-sm" href="https://play.google.com/store/apps/details?id=com.chaptered" target="_blank" rel="noopener noreferrer">
+          <span data-lang="en">Download</span>
+          <span data-lang="ar">تحميل التطبيق</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            <span data-lang="en">v1.1 · Private Offline Diary for Android</span>
+            <span data-lang="ar">الإصدار 1.1 · مذكراتك الخاصة بدون إنترنت</span>
+          </div>
+
+          <h1>
+            <span class="gradient-text" data-lang="en">Your life, in pages.</span>
+            <span class="gradient-text" data-lang="ar">حياتك.. في صفحات.</span>
+          </h1>
+
+          <p class="hero-desc" data-lang="en">
+            Chaptered turns your daily photos, moods, and thoughts into a calm, private journal — ready to export anytime as a print-ready PDF book or photo album.
+          </p>
+          <p class="hero-desc" data-lang="ar">
+            يحوّل <strong>Chaptered</strong> صورك وأفكارك ومشاعرك اليومية إلى مذكرات خاصة وهادئة، جاهزة للتحويل في أي وقت إلى كتاب PDF قابل للطباعة أو ألبوم ذكريات أنيق.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.chaptered" target="_blank" rel="noopener noreferrer">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.062.609-1.436zm11.27 11.27l2.927 2.927-11.98 6.842 9.053-9.769zm3.927-2.243c.79.451.79 1.592 0 2.043l-1.91 1.09-3.173-3.173 3.173-3.173 1.91 1.09v2.123zM5.826 1.147l11.98 6.842-2.927 2.927L5.826 1.147z"/>
+              </svg>
+              <span class="btn-play-text">
+                <span class="btn-play-sub" data-lang="en">Get it on</span>
+                <span class="btn-play-sub" data-lang="ar">حمّله الآن من</span>
+                <span class="btn-play-main">Google Play</span>
+              </span>
+            </a>
+
+            <a class="btn-ghost" href="#screenshots">
+              <span data-lang="en">See Screenshots</span>
+              <span data-lang="ar">شاهد صور التطبيق</span>
+            </a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-lang="en">100% Offline-First</span>
+              <span data-lang="ar">يعمل بدون إنترنت 100%</span>
+            </span>
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-lang="en">EN · AR · FR · DE</span>
+              <span data-lang="ar">عربي · إنجليزي · فرنسي · ألماني</span>
+            </span>
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-lang="en">Zero Ads</span>
+              <span data-lang="ar">بدون إعلانات مزعجة</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+          <div class="phone-stack">
+            <div class="phone-mock phone-front">
+              <img data-asset="timeline" src="./assets/screen_timeline.jpg" alt="Chaptered Timeline Screen" />
+            </div>
+            <div class="phone-mock phone-back">
+              <img data-asset="book" src="./assets/screen_book.jpg" alt="Chaptered Book Preview Screen" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <div class="container reveal">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">18+</div>
+          <div class="stat-label">
+            <span data-lang="en">Printable Book Themes</span>
+            <span data-lang="ar">ثيم احترافي للكتب</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">22</div>
+          <div class="stat-label">
+            <span data-lang="en">Curated App Colors</span>
+            <span data-lang="ar">لون وثيم للتطبيق</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4</div>
+          <div class="stat-label">
+            <span data-lang="en">Built-in Languages</span>
+            <span data-lang="ar">لغات مدعومة بالكامل</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">0</div>
+          <div class="stat-label">
+            <span data-lang="en">Ads or Trackers</span>
+            <span data-lang="ar">إعلانات أو تتبّع</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">
+            <span data-lang="en">Crafted for Memories</span>
+            <span data-lang="ar">مصمم لذكرياتك</span>
+          </div>
+          <h2>
+            <span data-lang="en">Everything you need to capture your story</span>
+            <span data-lang="ar">كل ما تحتاجه لتوثيق قصتك اليومية</span>
+          </h2>
+          <p>
+            <span data-lang="en">Designed to feel calm, tactile, and effortless — from quick daily notes to heirloom-worthy printed books.</span>
+            <span data-lang="ar">تجربة كتابة هادئة وسلسة تبدأ من ملاحظة يومية سريعة وتنتهي بكتاب مطبوع تحفظه للعمر.</span>
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">Rich Daily Editor &amp; Inline Photos</span>
+              <span data-lang="ar">محرر غني وصور وسط الكلام</span>
+            </h3>
+            <p>
+              <span data-lang="en">Format your thoughts with bold, italic, and colors, insert photos right inside your paragraphs, use voice-to-text dictation, or start with quick templates.</span>
+              <span data-lang="ar">نسّق كتاباتك بالألوان والخطوط، أضف الصور مباشرة وسط النص، استخدم الإملاء الصوتي السريع، أو ابدأ بقوالب كتابة جاهزة.</span>
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">Print-Ready PDF Books &amp; Albums</span>
+              <span data-lang="ar">كتب PDF للطباعة وألبومات صور</span>
+            </h3>
+            <p>
+              <span data-lang="en">Export a single day, week, month, or an entire year as a styled PDF book or 2×2 Photo Album — with custom covers and automatic Arabic RTL support.</span>
+              <span data-lang="ar">صدّر يوماً أو شهراً أو سنة كاملة ككتاب PDF منسّق أو ألبوم صور 2×2 بغلاف مخصص ودعم تلقائي للغة العربية من اليمين لليسار.</span>
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">Mood Calendar &amp; Wrapped Cards</span>
+              <span data-lang="ar">تقويم المزاج وملخصات الشهر</span>
+            </h3>
+            <p>
+              <span data-lang="en">Track how your month felt on a color-coded mood calendar, maintain your writing streak, and share beautiful Monthly &amp; Yearly Wrapped cards.</span>
+              <span data-lang="ar">تابع مزاجك على تقويم شهري ملون، حافظ على سلسلة كتابتك اليومية (Streak)، وشارك بطاقات ملخص الشهر والسنة بضغطة زر.</span>
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">App Lock &amp; Private Vault</span>
+              <span data-lang="ar">قفل التطبيق والخزنة الخاصة</span>
+            </h3>
+            <p>
+              <span data-lang="en">Lock the entire app with biometrics or passcode, and protect extra-sensitive memories inside a separate 4-digit PIN Private Vault.</span>
+              <span data-lang="ar">اقفل التطبيق بالكامل بالبصمة أو الرقم السري، واحمِ يومياتك الأكثر خصوصية داخل خزنة منفصلة برمز PIN خاص.</span>
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">22 Themes, Dark Mode &amp; Layouts</span>
+              <span data-lang="ar">22 ثيماً، وضع داكن وطرق عرض مرنة</span>
+            </h3>
+            <p>
+              <span data-lang="en">Switch between Cards, Grid, and List views, pin favorite memories to the top, customize font size, and enjoy a distraction-free dark mode.</span>
+              <span data-lang="ar">بدّل بين عرض البطاقات والشبكة والقائمة، ثبّت ذكرياتك المفضلة في الأعلى، واختر لونك وحجم الخط المريح لعينيك.</span>
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <h3>
+              <span data-lang="en">Google Drive &amp; Local ZIP Backup</span>
+              <span data-lang="ar">نسخ احتياطي على Drive وملفات ZIP</span>
+            </h3>
+            <p>
+              <span data-lang="en">Optionally back up to a private hidden folder on your own Google Drive with smart non-destructive merge restore, or export a local ZIP archive anytime.</span>
+              <span data-lang="ar">احفظ نسخة احتياطية في مجلد مخفي خاص على حسابك في Google Drive مع استعادة ذكية بدون مسح الموجود، أو صدّر نسخة ZIP محلية.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">
+            <span data-lang="en">Inside Chaptered</span>
+            <span data-lang="ar">من داخل التطبيق</span>
+          </div>
+          <h2>
+            <span data-lang="en">Calm design on every screen</span>
+            <span data-lang="ar">تصميم هادئ وأنيق في كل شاشة</span>
+          </h2>
+          <p>
+            <span data-lang="en">Tap any screenshot to preview it in full size.</span>
+            <span data-lang="ar">اضغط على أي صورة لعرضها بالحجم الكامل.</span>
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-card reveal" data-asset="timeline" data-caption-en="Timeline & Streak Overview" data-caption-ar="الجدول الزمني وسلسلة الكتابة">
+            <div class="shot-frame">
+              <img data-asset="timeline" src="./assets/screen_timeline.jpg" alt="Chaptered Timeline Screen" />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-title">
+                <span data-lang="en">Timeline</span>
+                <span data-lang="ar">اليوميات</span>
+              </div>
+              <div class="shot-sub">
+                <span data-lang="en">Calendar, streaks &amp; filters</span>
+                <span data-lang="ar">التقويم والبحث والمزاج</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal" data-asset="editor" data-caption-en="Rich Text & Photo Editor" data-caption-ar="محرر النصوص والصور">
+            <div class="shot-frame">
+              <img data-asset="editor" src="./assets/screen_editor.jpg" alt="Chaptered Entry Editor Screen" />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-title">
+                <span data-lang="en">Entry Editor</span>
+                <span data-lang="ar">محرر اليومية</span>
+              </div>
+              <div class="shot-sub">
+                <span data-lang="en">Moods, photos &amp; formatting</span>
+                <span data-lang="ar">المزاج والصور والتنسيق</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal" data-asset="book" data-caption-en="Live PDF Book Preview & Themes" data-caption-ar="معاينة الكتاب وتصدير PDF">
+            <div class="shot-frame">
+              <img data-asset="book" src="./assets/screen_book.jpg" alt="Chaptered Book Preview Screen" />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-title">
+                <span data-lang="en">Book Studio</span>
+                <span data-lang="ar">استوديو الكتاب</span>
+              </div>
+              <div class="shot-sub">
+                <span data-lang="en">Themes &amp; one-tap PDF export</span>
+                <span data-lang="ar">ثيمات وتصدير PDF فوري</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal" data-asset="lock" data-caption-en="PIN Lock & Private Vault" data-caption-ar="القفل السري والخزنة الخاصة">
+            <div class="shot-frame">
+              <img data-asset="lock" src="./assets/screen_lock.jpg" alt="Chaptered PIN Lock Screen" />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-title">
+                <span data-lang="en">Privacy Lock</span>
+                <span data-lang="ar">الحماية والقفل</span>
+              </div>
+              <div class="shot-sub">
+                <span data-lang="en">4-digit PIN &amp; biometrics</span>
+                <span data-lang="ar">رمز سري وبصمة</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card reveal" data-asset="settings" data-caption-en="Backup, Security & Personalization" data-caption-ar="النسخ الاحتياطي والإعدادات">
+            <div class="shot-frame">
+              <img data-asset="settings" src="./assets/screen_settings.jpg" alt="Chaptered Settings Screen" />
+            </div>
+            <figcaption class="shot-caption">
+              <div class="shot-title">
+                <span data-lang="en">Backup &amp; Settings</span>
+                <span data-lang="ar">النسخ والإعدادات</span>
+              </div>
+              <div class="shot-sub">
+                <span data-lang="en">Google Drive &amp; full control</span>
+                <span data-lang="ar">Google Drive وتحكم كامل</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Promise -->
+    <section id="privacy">
+      <div class="container">
+        <div class="privacy-banner reveal">
+          <div>
+            <div class="section-eyebrow">
+              <span data-lang="en">Privacy by Architecture</span>
+              <span data-lang="ar">الخصوصية أولاً</span>
+            </div>
+            <h2>
+              <span data-lang="en">Your diary belongs only to you.</span>
+              <span data-lang="ar">مذكراتك ملكك وحدك.. دائماً.</span>
+            </h2>
+            <p>
+              <span data-lang="en">Chaptered has no central servers reading your memories. Everything lives on your device, and optional Google Drive sync uses your own private hidden app folder.</span>
+              <span data-lang="ar">لا يمتلك Chaptered أي خوادم تقرأ يومياتك. كل بياناتك محفوظة محلياً على جهازك، والنسخ الاحتياطي الاختياري يتم داخل مجلد مخفي خاص بحسابك على Google Drive فقط.</span>
+            </p>
+            <div class="cta-row" style="margin-bottom: 0;">
+              <a class="btn-ghost" href="./privacy-policy.html">
+                <span data-lang="en">Read Privacy Policy</span>
+                <span data-lang="ar">اقرأ سياسة الخصوصية</span>
+              </a>
+              <a class="btn-ghost" href="./terms.html">
+                <span data-lang="en">Terms of Service</span>
+                <span data-lang="ar">الشروط والأحكام</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="privacy-points">
+            <div class="privacy-point">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-lang="en">No account required to start journaling</span>
+              <span data-lang="ar">لا تحتاج لإنشاء حساب لبدء الكتابة</span>
+            </div>
+            <div class="privacy-point">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-lang="en">Zero advertising SDKs or analytics trackers</span>
+              <span data-lang="ar">بدون أي إعلانات أو أدوات تتبّع</span>
+            </div>
+            <div class="privacy-point">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-lang="en">Full data portability via PDF &amp; ZIP exports</span>
+              <span data-lang="ar">تحكم كامل في بياناتك بتصدير PDF و ZIP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download CTA -->
+    <section>
+      <div class="container">
+        <div class="final-cta reveal">
+          <img data-asset="icon" src="./assets/icon.png" alt="Chaptered App Icon" class="final-cta-icon" />
+          <h2>
+            <span data-lang="en">Start your first chapter today.</span>
+            <span data-lang="ar">ابدأ فصلك الأول اليوم.</span>
+          </h2>
+          <p>
+            <span data-lang="en">Snap a photo, write a few lines, and turn your everyday moments into a book you'll treasure forever.</span>
+            <span data-lang="ar">التقط صورة، اكتب بضعة أسطر، وحوّل لحظاتك اليومية إلى كتاب ستعتز به للأبد.</span>
+          </p>
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.chaptered" target="_blank" rel="noopener noreferrer">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.062.609-1.436zm11.27 11.27l2.927 2.927-11.98 6.842 9.053-9.769zm3.927-2.243c.79.451.79 1.592 0 2.043l-1.91 1.09-3.173-3.173 3.173-3.173 1.91 1.09v2.123zM5.826 1.147l11.98 6.842-2.927 2.927L5.826 1.147z"/>
+            </svg>
+            <span class="btn-play-text">
+              <span class="btn-play-sub" data-lang="en">Download free on</span>
+              <span class="btn-play-sub" data-lang="ar">حمّله مجاناً من</span>
+              <span class="btn-play-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span data-lang="en">© 2026 Chaptered · Developed by Dr.TuT</span>
+        <span data-lang="ar">© 2026 Chaptered · تطوير Dr.TuT</span>
+      </div>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="ar">سياسة الخصوصية</span>
+        </a>
+        <a href="./terms.html">
+          <span data-lang="en">Terms of Service</span>
+          <span data-lang="ar">الشروط والأحكام</span>
+        </a>
+        <a href="mailto:abdulrhmanhaney@gmail.com">
+          <span data-lang="en">Contact Support</span>
+          <span data-lang="ar">تواصل معنا</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ASSETS = {};
+
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const key = img.dataset.asset;
+        if (ASSETS[key]) img.src = ASSETS[key];
+      });
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon && ASSETS.icon) favicon.href = ASSETS.icon;
+
+      const html = document.documentElement;
+      const langBtn = document.getElementById('langToggle');
+
+      function setLang(lang) {
+        const isAr = lang === 'ar';
+        html.lang = isAr ? 'ar' : 'en';
+        html.dir = isAr ? 'rtl' : 'ltr';
+        langBtn.textContent = isAr ? 'English' : 'العربية';
+        try { localStorage.setItem('chaptered_lang', html.lang); } catch (_) {}
+      }
+
+      const saved = (() => { try { return localStorage.getItem('chaptered_lang'); } catch (_) { return null; } })();
+      const initial = saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+      setLang(initial);
+
+      langBtn.addEventListener('click', () => {
+        setLang(html.lang === 'en' ? 'ar' : 'en');
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCaption');
+      const lbClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.shot-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const isAr = html.lang === 'ar';
+          const key = card.dataset.asset;
+          lbImg.src = ASSETS[key] || card.querySelector('img').src;
+          lbImg.alt = isAr ? card.dataset.captionAr : card.dataset.captionEn;
+          lbCap.textContent = lbImg.alt;
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Scroll reveal with iframe-safe fallback
+      if ('IntersectionObserver' in window) {
+        const els = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('reveal-pending');
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05 }
+        );
+        els.forEach((el) => {
+          el.classList.add('reveal-pending');
+          observer.observe(el);
+        });
+        setTimeout(() => {
+          els.forEach((el) => {
+            el.classList.remove('reveal-pending');
+            el.classList.add('visible');
+          });
+        }, 1200);
+      }
+    })();
+  </script>
+</body>
+</html>
