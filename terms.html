@@ -17,6 +17,7 @@
       --surface-soft: rgba(30, 27, 38, 0.78);
       --border: rgba(206, 189, 255, 0.14);
       --primary: #7b52e6;
+      --primary-hover: #8f6af0;
       --lavender: #cebdff;
       --text: #f3effa;
       --muted: #b7aec9;
@@ -36,36 +37,39 @@
     a { color: var(--lavender); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .topbar {
+    /* Unified Navbar (matches index.html) */
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(20, 18, 27, 0.82);
+      background: rgba(20, 18, 27, 0.80);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .nav-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      height: 72px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
-    .brand img { height: 26px; width: auto; }
-    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .nav-link {
-      font-size: 0.86rem;
+    .brand { display: inline-flex; align-items: center; }
+    .brand-logo { height: 28px; width: auto; object-fit: contain; display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
       color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 999px;
-      transition: color 0.2s, background 0.2s;
+      font-size: 0.92rem;
+      font-weight: 500;
     }
-    .nav-link:hover { color: var(--text); background: rgba(206, 189, 255, 0.08); text-decoration: none; }
+    .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a.active { color: var(--lavender); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
     .lang-pills {
       display: inline-flex;
       background: rgba(206, 189, 255, 0.08);
@@ -79,13 +83,33 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
     .lang-pills button.active { background: var(--primary); color: #fff; }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(123, 82, 230, 0.35);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-sm:hover { background: var(--primary-hover); transform: translateY(-1px); text-decoration: none; }
+    @media (max-width: 720px) {
+      .nav-links, .btn-sm { display: none; }
+    }
 
     .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
     .hero-head { margin-bottom: 24px; }
@@ -129,20 +153,28 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./">
-        <img src="./assets/logo.png" alt="Chaptered" />
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="Chaptered Home">
+        <img src="./assets/logo.png" alt="Chaptered" class="brand-logo" />
       </a>
-      <div class="nav-right">
-        <a class="nav-link" href="./" id="nav-home">Home</a>
-        <a class="nav-link" href="./privacy-policy.html" id="nav-privacy">Privacy Policy</a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="./#features" id="nav-features">Features</a>
+        <a href="./#screenshots" id="nav-shots">Screenshots</a>
+        <a href="./#privacy" id="nav-privacy">Privacy</a>
+        <a href="./privacy-policy.html" id="nav-policy">Privacy Policy</a>
+        <a href="./terms.html" id="nav-terms" class="active">Terms</a>
+      </nav>
+
+      <div class="nav-actions">
         <div class="lang-pills" role="group" aria-label="Language switcher">
           <button type="button" data-set-lang="en" class="active">EN</button>
           <button type="button" data-set-lang="ar">عربي</button>
           <button type="button" data-set-lang="de">DE</button>
           <button type="button" data-set-lang="fr">FR</button>
         </div>
+        <a class="btn-sm" id="nav-download" href="https://play.google.com/store/apps/details?id=com.chaptered" target="_blank" rel="noopener noreferrer">Download</a>
       </div>
     </div>
   </header>
@@ -316,10 +348,10 @@
         fr: 'Conditions d’utilisation — Chaptered'
       };
       const navLabels = {
-        en: ['Home', 'Privacy Policy'],
-        ar: ['الرئيسية', 'سياسة الخصوصية'],
-        de: ['Startseite', 'Datenschutz'],
-        fr: ['Accueil', 'Confidentialité']
+        en: ['Features', 'Screenshots', 'Privacy', 'Privacy Policy', 'Terms', 'Download'],
+        ar: ['المميزات', 'الصور', 'الخصوصية', 'سياسة الخصوصية', 'الشروط', 'تحميل التطبيق'],
+        de: ['Funktionen', 'Einblicke', 'Datenschutz', 'Datenschutzerklärung', 'AGB', 'Download'],
+        fr: ['Fonctionnalités', 'Aperçu', 'Confidentialité', 'Politique', 'Conditions', 'Télécharger']
       };
 
       function setLang(lang) {
@@ -327,8 +359,13 @@
         document.documentElement.lang = l;
         document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
         document.title = titles[l];
-        document.getElementById('nav-home').textContent = navLabels[l][0];
-        document.getElementById('nav-privacy').textContent = navLabels[l][1];
+        const labels = navLabels[l];
+        document.getElementById('nav-features').textContent = labels[0];
+        document.getElementById('nav-shots').textContent = labels[1];
+        document.getElementById('nav-privacy').textContent = labels[2];
+        document.getElementById('nav-policy').textContent = labels[3];
+        document.getElementById('nav-terms').textContent = labels[4];
+        document.getElementById('nav-download').textContent = labels[5];
         langs.forEach((code) => {
           document.getElementById('content-' + code).classList.toggle('hidden', code !== l);
         });
